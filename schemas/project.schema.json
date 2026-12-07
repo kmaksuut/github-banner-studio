@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kmaksuut/github-banner-studio/blob/main/schemas/project.schema.json",
+  "title": "GitHub Banner Studio Project (.studio.json)",
+  "description": "Importable/exportable project configuration schema for GitHub Banner Studio.",
+  "type": "object",
+  "required": ["svgWidth", "svgHeight", "frameModel", "frameShape", "primaryColor", "layers"],
+  "properties": {
+    "fileName": { "type": "string", "default": "github-banner.svg" },
+    "svgWidth": { "type": "number", "minimum": 260, "maximum": 1600, "default": 850 },
+    "svgHeight": { "type": "number", "minimum": 90, "maximum": 800, "default": 176 },
+    "responsiveSvg": { "type": "boolean", "default": true },
+    "clipContentToFrame": { "type": "boolean", "default": true },
+    "frameModel": {
+      "type": "string",
+      "enum": [
+        "electric-plasma",
+        "electric-tesla",
+        "electric-surge",
+        "electric-neon",
+        "fire-inferno",
+        "fire-magma",
+        "water-wave",
+        "water-frost",
+        "aurora",
+        "toxic-plasma",
+        "cosmic-void",
+        "cyber-glitch",
+        "minimal"
+      ]
+    },
+    "frameShape": {
+      "type": "string",
+      "enum": ["rounded", "chamfer", "cyber-notch", "pill", "double", "brackets", "none"]
+    },
+    "primaryColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "secondaryColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "arcScale": { "type": "number", "minimum": 0, "maximum": 34 },
+    "arcFreq": { "type": "number", "minimum": 0.005, "maximum": 0.075 },
+    "arcSpeed": { "type": "number", "minimum": 0.8, "maximum": 14 },
+    "arcGlow": { "type": "number", "minimum": 0, "maximum": 14 },
+    "strokeWidth": { "type": "number", "minimum": 0.8, "maximum": 8 },
+    "cornerRadius": { "type": "number", "minimum": 0, "maximum": 60 },
+    "framePad": { "type": "number", "minimum": 4, "maximum": 56 },
+    "showInnerStroke": { "type": "boolean" },
+    "showParticles": { "type": "boolean" },
+    "particleCount": { "type": "number", "minimum": 4, "maximum": 36 },
+    "energyRunner": { "type": "boolean" },
+    "bgType": { "type": "string", "enum": ["solid", "linear", "radial", "transparent"] },
+    "bgColor1": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "bgColor2": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "bgAngle": { "type": "number", "minimum": 0, "maximum": 360 },
+    "bgOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+    "showAmbientGlow": { "type": "boolean" },
+    "bgPattern": {
+      "type": "string",
+      "enum": ["none", "dots", "grid", "hex", "stripes", "scanlines", "circuit", "stars"]
+    },
+    "patternColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "patternOpacity": { "type": "number", "minimum": 0.05, "maximum": 1 },
+    "patternScale": { "type": "number", "minimum": 10, "maximum": 48 },
+    "globalCustomDefs": { "type": "string" },
+    "globalCustomCss": { "type": "string" },
+    "globalSvgBack": { "type": "string" },
+    "globalSvgFront": { "type": "string" },
+    "layers": {
+      "type": "array",
+      "description": "Ordered bottom-to-top Z-index list of banner layers.",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "visible", "x", "y"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "header",
+              "text",
+              "badge",
+              "ring",
+              "bars",
+              "tags",
+              "terminal",
+              "shape",
+              "custom-svg",
+              "custom-html"
+            ]
+          },
+          "name": { "type": "string" },
+          "visible": { "type": "boolean" },
+          "locked": { "type": "boolean" },
+          "allowOverlap": { "type": "boolean" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+# Cursor Rules — GitHub Banner Studio
+
+- Follow `AGENTS.md` as the primary architecture and invariants reference.
+- Source files live under `src/styles/`, `src/markup/`, and `src/js/01-*.js`..`09-*.js`.
+- NEVER edit `github-banner-studio.html` directly; always run `npm run build` after modifying `src/`.
+- Always run `npm run check` to verify build sync, JS syntax, DOM ID references, and strict XML validity across all 11 presets, 13 frame models, and 7 frame shapes.
+- Keep the project 100% dependency-free (no external runtime CDNs, no npm packages) and 100% English.
+- Preserve GitHub `<img>` SVG compatibility: no `<script>` inside exported SVG, strict XHTML in `<foreignObject>`, wide `filterUnits="userSpaceOnUse"` on border filters, and `pathLength="1000"` on animated perimeter beams.
+- Keep all built-in presets free of layer/frame overlaps (`✓ Clean Layout`) and guard numeric inputs against `NaN`.

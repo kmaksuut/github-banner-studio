@@ -1,0 +1,107 @@
+# GitHub Banner Studio — Full Technical Reference for LLMs
+
+Repository: https://github.com/kmaksuut/github-banner-studio
+License: MIT
+Runtime Dependencies: None (0 npm packages, 0 external CDNs)
+Build Requirement: Node.js >= 18 (only for rebuilding `github-banner-studio.html` from `src/` and running verification)
+
+---
+
+## 1. Purpose & Design Philosophy
+
+GitHub Banner Studio generates **100% pure-SVG animated banners** designed for GitHub profile `README.md` files (where SVGs are rendered inside `<img>` tags with JavaScript disabled).
+
+The repository combines two usually conflicting goals:
+1. **Zero-Friction Distribution**: `github-banner-studio.html` is a single self-contained HTML file that runs offline in any browser with double-click and hosts directly on GitHub Pages.
+2. **Modular LLM-Friendly Maintainability**: All authoring happens in small, focused files under `src/` (`studio.css`, `body.html`, `01-catalog.js` .. `09-app-boot.js`), stitched deterministically by `scripts/build.mjs` and verified end-to-end by `scripts/verify.mjs`.
+
+---
+
+## 2. Source Architecture & Execution Order
+
+`scripts/build.mjs` concatenates `src/js/*.js` in lexicographical order into a single `<script>` block inside `github-banner-studio.html`. Because all modules share the script scope, functions and state variables flow cleanly top-to-bottom:
+
+1. `src/js/01-catalog.js`
+   - `FRAME_MODELS`: Array of 13 frame descriptors (`id`, `group`, `icon`, `name`, `tag`, `grad`)
+   - `FRAME_SHAPES`: Array of 7 frame geometry modes (`rounded`, `chamfer`, `cyber-notch`, `pill`, `double`, `brackets`, `none`)
+   - `QUICK_PALETTES`: 10 coordinated 5-color presets (`p`, `s`, `a`, `bg1`, `bg2`)
+   - `SVG_SNIPPETS`: 9 ready-to-insert SVG markup snippets (`bolt`, `flame`, `wave`, `frost`, `gear`, `code`, `shield`, `stars`, `github`)
+   - `HTML_SNIPPETS`: 4 ready-to-insert HTML + CSS `<foreignObject>` templates (`glassCard`, `badgesRow`, `neonHero`, `terminalHtml`) using theme CSS variables (`--frame-primary`, `--frame-secondary`, `--frame-accent`, `--card-bg`)
+
+2. `src/js/02-presets.js`
+   - `createPresetState(presetKey)`: Returns a complete, zero-overlap project state object.
+   - `PRESET_LIST`: 11 presets (`rust-classic`, `fire-inferno`, `water-ocean`, `water-frost`, `tesla-overdrive`, `html-showcase`, `aurora-hero`, `cyber-glitch`, `toxic-bio`, `minimal-clean`, `blank-freeform`).
+
+3. `src/js/03-state.js`
+   - Persistent runtime state (`STORAGE_KEY = "github_banner_studio_v3_state"`), 50-step Undo/Redo (`pushHistory`, `undo`, `redo`).
+   - `resolveColorToken(val)`: Maps `"theme"` -> `state.primaryColor`, `"secondary"` -> `state.secondaryColor`, `"accent"` -> `state.accentColor`, `"gradient"` -> `"url(#bs-frame-grad)"`.
+   - `getSafeBounds(forHtmlBox)`: Computes safe inner coordinates accounting for `framePad`, `strokeWidth`, and `frameShape`.
+   - `htmlToSafeXhtml(htmlStr, cssStr, autoXhtml)`: Safely converts HTML5 into strict XHTML wrapped in `<div xmlns="http://www.w3.org/1999/xhtml">`, injecting frame CSS variables and stripping `<script>`, `<iframe>`, `<object>`, `<embed>`, `on*` handlers, and `javascript:` links.
+
+4. `src/js/04-frame-engine.js`
+   - `getFramePaths(shape, x, y, w, h, r)`: Returns `{ clipD, borderD, innerD }`.
+   - `buildPatternDef()`: Generates `<pattern id="bs-pattern">` for `none | dots | grid | hex | stripes | scanlines | circuit | stars`.
+   - `buildFrameEngine(W, H, pad, cardW, cardH, paths)`: Emits `<defs>`, `<style>`, and border `<path>` layers for all 13 models:
+     - Electric: `electric-plasma`, `electric-tesla`, `electric-surge`, `electric-neon`
+     - Fire: `fire-inferno` (dual-phase crossfaded seamless rising flames), `fire-magma`
+     - Water/Frost: `water-wave` (caustic wave + shimmer), `water-frost` (animated sheen + crystal turbulence)
+     - Special: `aurora` (SMIL color-cycling gradient + silk turbulence), `toxic-plasma`, `cosmic-void`, `cyber-glitch` (stepped RGB chromatic shift), `minimal`
+   - `buildParticles(W, H, pad, cardW, cardH)`: Deterministic seeded perimeter particles themed per frame family.
+
+5. `src/js/05-layer-renderer.js`
+   - `buildLayerMarkup(layer, idx, activeFilterId, interactive)`: Supports 10 layer types:
+     - `header`: Dynamic auto-spaced Title Block (Badge + Title + Subtitle + Status Dot, `inline` or `stacked`)
+     - `text`: Standalone styled heading/body with optional glow, animation, or active frame filter
+     - `badge`: Pill/rect badge with auto-width and optional blinking dot
+     - `ring`: Dual counter-rotating emblem ring with customizable outer/inner styles
+     - `bars`: Dynamic N-row ranking/skill bars with automatic `labelWidth` collision prevention
+     - `tags`: Comma-separated tag chips with automatic multi-line wrapping inside `maxWidth`
+     - `terminal`: Windowed command/output terminal with internal `<clipPath>` overflow clipping
+     - `shape`: Geometric primitives (`rect`, `circle`, `line`, `pill-bar`, `glow-orb`) with blur/rotation/frame filter
+     - `custom-svg`: Arbitrary raw SVG fragment with X/Y/scale/rotation/opacity and optional frame filter inheritance
+     - `custom-html`: Arbitrary HTML + scoped CSS inside `<foreignObject>` with automatic XHTML conversion
+   - `buildSvg({ interactive, forcePixelSize })`: Master compiler producing either clean GitHub-ready SVG (`interactive: false`) or live editable SVG with studio overlay (`interactive: true`). Clips content safely inside `#bs-content-clip` when `state.clipContentToFrame` is true.
+
+6. `src/js/06-layout-guard.js`
+   - `measureVisibleLayers()`: Computes real SVG bounding boxes via `.getBBox()` (and exact dimensions for `custom-html`).
+   - `evaluateLayoutHealth()`: Detects layer-to-frame collisions and layer-to-layer AABB overlaps, drawing amber preview warning boxes and toggling `#layoutStatusPill` + `#quickFixLayoutBtn`.
+   - `findSafePlacement(estW, estH, anchorMode)`: Scans safe canvas grid to find the cleanest non-overlapping position for newly added layers.
+   - `autoFixOverlaps()`: Resizes oversized boxes, clamps all layers inside safe bounds, runs iterative pairwise MTV separation, and falls back to clean vertical stacking if crowded.
+   - `reflowOnCanvasResize(oldW, oldH, newW, newH)`: Proportionally remaps positions and widths when banner dimensions change.
+
+7. `src/js/07-render-interaction.js`
+   - `validateSvgXml(svgStr)`: Parses output via `DOMParser("image/svg+xml")` to catch any XML error live.
+   - `render()`: Updates preview, code output, XML badge, README snippets, Data-URI, and layout health.
+   - Pointer drag via `svg.getScreenCTM().inverse()` (accurate at any responsive scale), center snap guides, `guardOverlap` safe-clamping and neighbor push-back, double-click quick text focus, arrow-key nudging, and layer CRUD (`addLayer`, `deleteLayer`, `duplicateLayer`, `moveLayer`, `alignSelectedLayer`).
+
+8. `src/js/08-ui-inspector.js`
+   - Renders Frame catalog, Shape chips, Palette swatches, Presets gallery, Z-order Layer stack, and per-type property editors with `NaN`-safe numeric binding.
+
+9. `src/js/09-app-boot.js`
+   - Wires all global controls, Raw Code Live Edit Mode, Global `<defs>`/`<style>`/SVG injection, `.svg` upload, `.studio.json` save/import, `.svg` & 2x `.png` export, and `ResizeObserver` dynamic `--header-h` measurement.
+
+---
+
+## 3. Project State Schema (Summary)
+
+Full formal JSON Schema: `schemas/project.schema.json`.
+
+Top-level keys of `state`:
+- `fileName`, `svgWidth`, `svgHeight`, `responsiveSvg`, `clipContentToFrame`
+- `frameModel`, `frameShape`, `primaryColor`, `secondaryColor`, `accentColor`
+- `arcScale`, `arcFreq`, `arcSpeed`, `arcGlow`, `strokeWidth`, `cornerRadius`, `framePad`
+- `showInnerStroke`, `showParticles`, `particleCount`, `energyRunner`
+- `bgType`, `bgColor1`, `bgColor2`, `bgAngle`, `bgOpacity`, `showAmbientGlow`
+- `bgPattern`, `patternColor`, `patternOpacity`, `patternScale`
+- `globalCustomDefs`, `globalCustomCss`, `globalSvgBack`, `globalSvgFront`
+- `layers[]`: Ordered bottom-to-top Z-index array of layer objects (each with `id`, `type`, `name`, `visible`, `locked`, `allowOverlap`, `x`, `y`, `opacity`, plus type-specific fields)
+
+---
+
+## 4. Verification & Commands
+
+```bash
+npm run build   # Compile src/* -> github-banner-studio.html
+npm run check   # Build sync + JS syntax + DOM IDs + VM XML test of all presets/frames/shapes + English check
+npm run dev     # Live-rebuilding preview server on http://127.0.0.1:4179/github-banner-studio.html
+```

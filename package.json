@@ -1,0 +1,38 @@
+{
+  "name": "github-banner-studio",
+  "version": "1.0.0",
+  "description": "Zero-dependency visual studio for creating animated pure-SVG GitHub profile banners (Electric, Fire, Water, Aurora, Glitch) with modular layers, custom HTML/CSS (<foreignObject>), custom SVG, and an anti-overlap layout guard.",
+  "license": "MIT",
+  "author": "kmaksuut",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kmaksuut/github-banner-studio.git"
+  },
+  "homepage": "https://github.com/kmaksuut/github-banner-studio#readme",
+  "bugs": {
+    "url": "https://github.com/kmaksuut/github-banner-studio/issues"
+  },
+  "keywords": [
+    "github-profile",
+    "github-banner",
+    "svg-generator",
+    "svg-animation",
+    "electric-border",
+    "fire-border",
+    "water-border",
+    "readme-banner",
+    "foreignobject",
+    "no-build",
+    "single-file-html"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/verify.mjs",
+    "test": "node scripts/verify.mjs",
+    "dev": "node scripts/dev.mjs"
+  }
+}

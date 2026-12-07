@@ -1,0 +1,17 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Dependencies & logs (project is zero-dependency)
+node_modules/
+npm-debug.log*
+*.log
+
+# Temporary exports
+*.tmp
+.cache/

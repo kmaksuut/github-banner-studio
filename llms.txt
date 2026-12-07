@@ -1,0 +1,36 @@
+# GitHub Banner Studio
+
+> Zero-dependency, responsive visual studio for generating pure-SVG animated GitHub profile banners (13 Electric, Fire, Water, Frost, Aurora, Toxic, Cosmic, Glitch & Minimal frame engines), modular drag-and-drop layers, custom HTML/CSS (`<foreignObject>`), custom raw SVG, and real-time anti-overlap protection.
+
+## Core Documentation
+- [README.md](./README.md): Project overview, screenshots, quick start, features, and live usage
+- [AGENTS.md](./AGENTS.md): AI agent guide, source-of-truth rules, security/SVG invariants, and workflows
+- [llms-full.txt](./llms-full.txt): Complete single-file technical reference (modules, state schema, layer types, frame engines)
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): Pipeline diagrams, SVG filter architecture, and anti-overlap engine design
+- [docs/CONTRIBUTING_FRAMES.md](./docs/CONTRIBUTING_FRAMES.md): Recipes for adding frame models, shapes, layer types, and presets
+- [schemas/project.schema.json](./schemas/project.schema.json): JSON Schema for `.studio.json` project files
+
+## Build & Distribution
+- [github-banner-studio.html](./github-banner-studio.html): Compiled standalone single-file studio (generated; do not edit directly)
+- [index.html](./index.html): GitHub Pages entry redirect to `github-banner-studio.html`
+- [scripts/build.mjs](./scripts/build.mjs): Zero-dep compiler (`src/*` → `github-banner-studio.html`)
+- [scripts/verify.mjs](./scripts/verify.mjs): Zero-dep test & SVG XML verification suite
+- [scripts/dev.mjs](./scripts/dev.mjs): Local dev server with auto-rebuild on `src/` changes
+
+## Modular Source Files (`src/`)
+- [src/styles/studio.css](./src/styles/studio.css): Dark theme tokens, 3-area desktop grid, sticky mobile layout
+- [src/markup/body.html](./src/markup/body.html): HTML workspace shell (Topbar, Inspector, Preview, Code/README tabs)
+- [src/js/01-catalog.js](./src/js/01-catalog.js): 13 frame models, 7 frame shapes, 10 color palettes, SVG & HTML starter snippets
+- [src/js/02-presets.js](./src/js/02-presets.js): 11 curated zero-overlap starter presets
+- [src/js/03-state.js](./src/js/03-state.js): State persistence, Undo/Redo, safe-bounds math, XHTML sanitizer
+- [src/js/04-frame-engine.js](./src/js/04-frame-engine.js): Frame paths, 8 patterns, 13 animated SVG filter engines, ambient particles
+- [src/js/05-layer-renderer.js](./src/js/05-layer-renderer.js): 10 layer renderers + master `buildSvg()` compiler
+- [src/js/06-layout-guard.js](./src/js/06-layout-guard.js): Anti-overlap detector, smart placement, 1-click Auto-Fix, canvas resize reflow
+- [src/js/07-render-interaction.js](./src/js/07-render-interaction.js): XML validator, render loop, pointer drag/snap/guard, keyboard nudge, layer CRUD
+- [src/js/08-ui-inspector.js](./src/js/08-ui-inspector.js): Dynamic inspector UI panels and property editors
+- [src/js/09-app-boot.js](./src/js/09-app-boot.js): Event listeners, Raw Code Mode, import/export, PNG snapshot, ResizeObserver boot
+
+## Examples
+- [examples/rust-electric.studio.json](./examples/rust-electric.studio.json): Rust Electric starter project JSON
+- [examples/inferno-forge.studio.json](./examples/inferno-forge.studio.json): Inferno Fire starter project JSON
+- [examples/custom-html-card.studio.json](./examples/custom-html-card.studio.json): Custom HTML/CSS `<foreignObject>` starter project JSON
