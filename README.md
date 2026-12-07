@@ -55,6 +55,10 @@ Every banner below is a **live, real-time animated `.svg` generated directly by 
   <img src="./assets/showcase-html-card.svg" width="100%" alt="Custom HTML and CSS Glass Card inside Cyber Neon Frame" />
 </p>
 
+### 🦀
+<p align="center">
+  <img src="./assets/rust-is-future.svg" width="100%" alt="Custom HTML and CSS Glass Card inside Cyber Neon Frame" />
+</p>
 ---
 
 ## Features
