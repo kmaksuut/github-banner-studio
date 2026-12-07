@@ -25,7 +25,7 @@ The repository combines two usually conflicting goals:
    - `FRAME_MODELS`: Array of 13 frame descriptors (`id`, `group`, `icon`, `name`, `tag`, `grad`)
    - `FRAME_SHAPES`: Array of 7 frame geometry modes (`rounded`, `chamfer`, `cyber-notch`, `pill`, `double`, `brackets`, `none`)
    - `QUICK_PALETTES`: 10 coordinated 5-color presets (`p`, `s`, `a`, `bg1`, `bg2`)
-   - `SVG_SNIPPETS`: 9 ready-to-insert SVG markup snippets (`bolt`, `flame`, `wave`, `frost`, `gear`, `code`, `shield`, `stars`, `github`)
+   - `SVG_SNIPPETS`: 10 ready-to-insert SVG markup snippets (`bolt`, `flame`, `wave`, `frost`, `gear`, `ferris`, `code`, `shield`, `stars`, `github`)
    - `HTML_SNIPPETS`: 4 ready-to-insert HTML + CSS `<foreignObject>` templates (`glassCard`, `badgesRow`, `neonHero`, `terminalHtml`) using theme CSS variables (`--frame-primary`, `--frame-secondary`, `--frame-accent`, `--card-bg`)
 
 2. `src/js/02-presets.js`

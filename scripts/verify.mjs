@@ -105,7 +105,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(
-  `${coreCode}\nthis.__api = { FRAME_MODELS, FRAME_SHAPES, PRESET_LIST, createPresetState, buildSvg, setState: (s) => { state = s; } };`,
+  `${coreCode}\nthis.__api = { FRAME_MODELS, FRAME_SHAPES, PRESET_LIST, SVG_SNIPPETS, createPresetState, buildSvg, setState: (s) => { state = s; } };`,
   sandbox
 );
 
@@ -172,6 +172,17 @@ for (const shape of api.FRAME_SHAPES) {
   validateSvgString(`FrameShape[${shape.id}]`, svg);
 }
 pass(`All ${api.FRAME_SHAPES.length} frame shapes generated valid SVG.`);
+
+for (const [key, snippet] of Object.entries(api.SVG_SNIPPETS)) {
+  const st = api.createPresetState("blank-freeform");
+  st.layers = [
+    { id: "snip_test", type: "custom-svg", name: snippet.label, visible: true, locked: false, allowOverlap: false, x: 100, y: 60, scale: 1, rotation: 0, opacity: 1, applyFrameFilter: false, svgCode: snippet.code }
+  ];
+  api.setState(st);
+  const svg = api.buildSvg({ interactive: false });
+  validateSvgString(`SvgSnippet[${key}]`, svg);
+}
+pass(`All ${Object.keys(api.SVG_SNIPPETS).length} quick SVG snippets generated valid SVG.`);
 
 // 5. Validate all committed SVG assets under assets/
 const assetsDir = path.join(rootDir, "assets");

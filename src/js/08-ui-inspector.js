@@ -523,6 +523,17 @@ function renderLayerEditor() {
       }
       layer[key] = val;
 
+      if (el.type === "range") {
+        const valSpan = el.closest(".control")?.querySelector(".val");
+        if (valSpan) {
+          if (key === "opacity") valSpan.textContent = `${Math.round(val * 100)}%`;
+          else if (key === "scale") valSpan.textContent = `${val}x`;
+          else if (key === "rotation") valSpan.textContent = `${val}°`;
+          else if (key === "spinSpeed") valSpan.textContent = `${val}s`;
+          else valSpan.textContent = String(val);
+        }
+      }
+
       if (el.dataset.kind === "color" || el.tagName === "SELECT") {
         mount.querySelectorAll(`[data-lk="${key}"]`).forEach(other => {
           if (other === el) return;
