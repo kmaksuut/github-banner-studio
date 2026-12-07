@@ -3,12 +3,15 @@
 </p>
 
 <p align="center">
+  <a href="https://kmaksuut.github.io/github-banner-studio/">
+    <img src="https://img.shields.io/badge/Live%20Studio-Launch%20App-f74c00?style=flat-square&logo=githubpages&logoColor=white" alt="Open Live Studio" />
+  </a>
   <a href="https://github.com/kmaksuut/github-banner-studio/actions/workflows/ci.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/kmaksuut/github-banner-studio/ci.yml?branch=main&label=CI&style=flat-square" alt="CI Status" />
   </a>
-  <img src="https://img.shields.io/badge/SVG-100%25%20Pure%20SVG-f74c00?style=flat-square" alt="100% Pure SVG" />
+  <img src="https://img.shields.io/badge/SVG-100%25%20Pure%20SVG-38bdf8?style=flat-square" alt="100% Pure SVG" />
   <img src="https://img.shields.io/badge/Dependencies-Zero-3fb950?style=flat-square" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/Frames-13%20Animated-38bdf8?style=flat-square" alt="13 Animated Frames" />
+  <img src="https://img.shields.io/badge/Frames-13%20Animated-f59e0b?style=flat-square" alt="13 Animated Frames" />
   <img src="https://img.shields.io/badge/LLM--Ready-llms.txt%20%7C%20AGENTS.md-a855f7?style=flat-square" alt="LLM Ready" />
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-e6edf3?style=flat-square" alt="MIT License" />
@@ -16,6 +19,8 @@
 </p>
 
 # GitHub Banner Studio
+
+> **Try it live in your browser (zero install):** https://kmaksuut.github.io/github-banner-studio/
 
 A **zero-dependency, responsive visual studio** for building animated, **100% pure-SVG** GitHub profile banners — with **13 Electric, Fire, Water, Frost, Aurora & Sci-Fi frame engines**, drag-and-drop modular layers, embedded **Custom HTML + CSS (`<foreignObject>`)**, **Custom SVG** layers, a real-time **Anti-Overlap Guard**, and **Raw SVG Live Edit Mode**.
 
