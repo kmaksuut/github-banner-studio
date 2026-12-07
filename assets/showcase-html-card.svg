@@ -1,0 +1,165 @@
+<svg width="850" height="204" viewBox="0 0 850 204" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+<clipPath id="bs-card-clip">
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" />
+</clipPath>
+<clipPath id="bs-content-clip">
+  <path d="M 40,30 H 810 A 10 10 0 0 1 820,40 V 164 A 10 10 0 0 1 810,174 H 40 A 10 10 0 0 1 30,164 V 40 A 10 10 0 0 1 40,30 Z" />
+</clipPath>
+    <linearGradient id="bs-card-bg" x1="85.4%" y1="14.6%" x2="14.6%" y2="85.4%">
+  <stop offset="0%" stop-color="#090d16" />
+  <stop offset="100%" stop-color="#130d22" />
+</linearGradient>
+    <radialGradient id="bs-ambient" cx="50%" cy="50%" r="60%">
+  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
+  <stop offset="65%" stop-color="#A855F7" stop-opacity="0.05" />
+  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+</radialGradient>
+    <pattern id="bs-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1f293d" stroke-width="0.9" opacity="0.45" />
+</pattern>
+    <linearGradient id="bs-frame-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+  <stop offset="0%" stop-color="#38BDF8" />
+  <stop offset="55%" stop-color="#A855F7" />
+  <stop offset="100%" stop-color="#FFFFFF" />
+</linearGradient>
+    <filter id="bs-fx-main" filterUnits="userSpaceOnUse" x="-180" y="-180" width="1210" height="564">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="3.9" result="b1" />
+  <feGaussianBlur in="SourceGraphic" stdDeviation="11.4" result="b2" />
+  <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+    <style>
+      @keyframes bsSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes bsSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes bsRunner { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+  @keyframes bsRunnerRev { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1000; } }
+  @keyframes bsPulseSoft { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+  .bs-anim-pulse { animation: bsPulseSoft 2.2s ease-in-out infinite; }
+  .bs-anim-shimmer { animation: bsPulseSoft 3s ease-in-out infinite; }
+  .bs-anim-float { animation: bsFloat 3.6s ease-in-out infinite; }
+  .bs-anim-flicker { animation: bsTextFlicker 4.5s infinite; }
+  .bs-anim-blink { animation: bsBlink 1.05s steps(1, end) infinite; }
+  @keyframes bsFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+  @keyframes bsTextFlicker { 0%, 92%, 100% { opacity: 1; } 94% { opacity: 0.45; } 96% { opacity: 1; } 98% { opacity: 0.7; } }
+  @keyframes bsBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .bs-neon-beam1 { stroke-dasharray: 160 840; animation: bsRunner 4.00s linear infinite; }
+  .bs-neon-beam2 { stroke-dasharray: 110 890; animation: bsRunnerRev 5.40s linear infinite; }
+      .bs-spark { animation: bsSpark var(--d, 2.4s) ease-in-out infinite; }
+  @keyframes bsSpark { 0%, 70%, 100% { opacity: 0.1; } 78% { opacity: 1; } 85% { opacity: 0.3; } 90% { opacity: 0.95; } }
+
+</style>
+  </defs>
+
+  <!-- Card Background & Texture -->
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" fill="url(#bs-card-bg)" fill-opacity="1" />
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" fill="url(#bs-ambient)" />
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" fill="url(#bs-pattern)" />
+
+  <!-- Banner Layers (Safely Bounded Inside Frame) -->
+  <g clip-path="url(#bs-content-clip)">
+  <g opacity="1">
+    <foreignObject x="28" y="28" width="794" height="148">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;box-sizing:border-box;overflow:hidden;--frame-primary:#38BDF8;--frame-secondary:#A855F7;--frame-accent:#FFFFFF;--card-bg:#090d16;"><style><![CDATA[
+.dev-wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 26px;
+  color: #e6edf3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: var(--frame-primary, #38bdf8);
+  background: rgba(56,189,248,0.12);
+  border: 1px solid var(--frame-primary, #38bdf8);
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+  font-family: monospace;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--frame-accent, #22d3ee);
+  box-shadow: 0 0 8px var(--frame-primary, #22d3ee);
+}
+.name {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ffffff, var(--frame-primary, #38bdf8), var(--frame-secondary, #a855f7));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.bio {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+.dev-right {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.stat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 72px;
+}
+.stat b {
+  display: block;
+  font-family: monospace;
+  font-size: 15px;
+  color: #e2e8f0;
+}
+.stat span {
+  font-size: 10px;
+  color: #64748b;
+}
+]]></style><div class="dev-wrap">
+  <div class="dev-left">
+<div class="pill"><span class="dot"></span> AVAILABLE FOR COLLAB</div>
+<h1 class="name">FULL-STACK &amp; SYSTEMS DEV</h1>
+<p class="bio">Building fast native tools, Rust engines &amp; futuristic web UIs.</p>
+  </div>
+  <div class="dev-right">
+<div class="stat"><b>RUST</b><span>Primary</span></div>
+<div class="stat"><b>TS</b><span>Frontend</span></div>
+<div class="stat"><b>C++</b><span>Systems</span></div>
+  </div>
+</div></div>
+    </foreignObject>
+  </g>
+  </g>
+
+  <!-- Animated Frame -->
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" stroke="#38BDF8" stroke-opacity="0.26" stroke-width="1" fill="none" />
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" stroke="#38BDF8" stroke-width="2.6" stroke-opacity="0.55" fill="none" filter="url(#bs-fx-main)" />
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" pathLength="1000" stroke="#38BDF8" stroke-width="2.99" stroke-linecap="round" fill="none" class="bs-neon-beam1" filter="url(#bs-fx-main)" />
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" pathLength="1000" stroke="#A855F7" stroke-width="2.99" stroke-linecap="round" fill="none" class="bs-neon-beam2" filter="url(#bs-fx-main)" />
+  <path d="M 40,24 H 810 A 16 16 0 0 1 826,40 V 164 A 16 16 0 0 1 810,180 H 40 A 16 16 0 0 1 24,164 V 40 A 16 16 0 0 1 40,24 Z" stroke="#FFFFFF" stroke-width="0.91" stroke-opacity="0.65" fill="none" />
+  <!-- Ambient Frame Particles -->
+  <g>
+    <circle cx="729.8" cy="174.6" r="2.8" fill="#FFFFFF" class="bs-spark" style="--d:1.74s;animation-delay:-2.79s" />
+    <circle cx="28.3" cy="179.7" r="2.0" fill="#A855F7" class="bs-spark" style="--d:1.71s;animation-delay:-0.12s" />
+    <circle cx="709.0" cy="175.9" r="2.8" fill="#38BDF8" class="bs-spark" style="--d:2.69s;animation-delay:-2.09s" />
+    <circle cx="822.2" cy="126.7" r="2.7" fill="#FFFFFF" class="bs-spark" style="--d:3.20s;animation-delay:-0.68s" />
+    <circle cx="829.0" cy="83.2" r="1.6" fill="#38BDF8" class="bs-spark" style="--d:1.81s;animation-delay:-2.49s" />
+    <circle cx="822.8" cy="84.6" r="1.6" fill="#A855F7" class="bs-spark" style="--d:3.05s;animation-delay:-2.10s" />
+    <circle cx="507.2" cy="174.2" r="1.5" fill="#FFFFFF" class="bs-spark" style="--d:3.64s;animation-delay:-1.49s" />
+    <circle cx="27.2" cy="54.8" r="1.8" fill="#A855F7" class="bs-spark" style="--d:3.32s;animation-delay:-2.57s" />
+    <circle cx="233.3" cy="176.7" r="2.0" fill="#38BDF8" class="bs-spark" style="--d:1.57s;animation-delay:-1.70s" />
+    <circle cx="18.7" cy="93.6" r="1.2" fill="#FFFFFF" class="bs-spark" style="--d:2.96s;animation-delay:-2.99s" />
+  </g>
+</svg>

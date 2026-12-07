@@ -15,10 +15,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  check-pages:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.status.outputs.enabled }}
+    steps:
+      - name: Check if GitHub Pages is enabled for this repository
+        id: status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          HAS_PAGES=$(curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${{ github.repository }}" \
+            | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.has_pages ? 'true' : 'false');")
+          echo "enabled=${HAS_PAGES}" >> "$GITHUB_OUTPUT"
+          if [ "${HAS_PAGES}" != "true" ]; then
+            echo "::notice title=GitHub Pages Not Enabled::Enable GitHub Pages once at https://github.com/${{ github.repository }}/settings/pages (Build and deployment -> Source -> GitHub Actions), then re-run this workflow."
+          fi
+
+  build:
+    needs: check-pages
+    if: needs.check-pages.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -41,11 +60,19 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
+  deploy:
+    needs: build
+    if: needs.check-pages.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

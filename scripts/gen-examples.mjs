@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Generates dogfooded assets/hero-banner.svg and example .studio.json projects
- * directly from the studio's own pure-SVG engine.
+ * Generates dogfooded assets/hero-banner.svg, live animated README showcase SVGs
+ * (assets/showcase-*.svg), and importable example .studio.json projects directly
+ * from the studio's own pure-SVG engine.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -21,17 +22,21 @@ const coreModules = [
 ];
 const coreCode = coreModules.map((f) => fs.readFileSync(path.join(jsDir, f), "utf8")).join("\n\n");
 
+// Lightweight XHTML-accurate serializer mock for Node generation of <foreignObject> SVGs
 const sandbox = {
   localStorage: { getItem: () => null, setItem: () => {} },
   document: {
     getElementById: () => ({ disabled: false }),
     implementation: {
       createHTMLDocument: () => ({
-        createElement: () => ({
+        createElement: (tag) => ({
+          tagName: tag,
           attrs: {},
+          children: [],
+          firstChild: null,
           setAttribute(k, v) { this.attrs[k] = v; },
           querySelectorAll: () => [],
-          insertBefore() {},
+          insertBefore(node) { this.children.unshift(node); },
           innerHTML: "",
           textContent: ""
         })
@@ -40,7 +45,14 @@ const sandbox = {
   },
   XMLSerializer: class {
     serializeToString(node) {
-      return `<div xmlns="http://www.w3.org/1999/xhtml">${node.innerHTML || ""}</div>`;
+      const attrs = Object.entries(node.attrs || {})
+        .map(([k, v]) => ` ${k}="${String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"`)
+        .join("");
+      const styleChildren = (node.children || [])
+        .filter((c) => c.tagName === "style")
+        .map((c) => `<style><![CDATA[\n${c.textContent || ""}\n]]></style>`)
+        .join("\n");
+      return `<div${attrs}>${styleChildren}${node.innerHTML || ""}</div>`;
     }
   },
   Math, Number, String, Array, Object, Boolean, JSON, Set, parseInt, parseFloat, isNaN
@@ -53,6 +65,17 @@ vm.runInContext(
 );
 const api = sandbox.__api;
 
+function writeSvg(relPath, bannerState) {
+  api.setState(bannerState);
+  // Emit explicit intrinsic width/height alongside viewBox so <img src="...svg" width="100%" />
+  // scales responsively across Chrome, Safari, Firefox, and GitHub Camo without collapsing.
+  const svg = api.buildSvg({ interactive: false, forcePixelSize: true }) + "\n";
+  fs.writeFileSync(path.join(rootDir, relPath), svg, "utf8");
+  const kb = (Buffer.byteLength(svg, "utf8") / 1024).toFixed(1);
+  console.log(`Generated ${relPath} (${kb} KB)`);
+}
+
+// 1. Hero Banner (Top of README)
 const heroState = {
   ...api.createPresetState("tesla-overdrive"),
   fileName: "hero-banner.svg",
@@ -101,10 +124,16 @@ const heroState = {
     }
   ]
 };
+writeSvg("assets/hero-banner.svg", heroState);
 
-api.setState(heroState);
-fs.writeFileSync(path.join(rootDir, "assets/hero-banner.svg"), api.buildSvg({ interactive: false }) + "\n", "utf8");
+// 2. Live Animated Showcase Banners for README (Best-of-the-Best Selection)
+writeSvg("assets/showcase-fire.svg", api.createPresetState("fire-inferno"));
+writeSvg("assets/showcase-electric.svg", api.createPresetState("tesla-overdrive"));
+writeSvg("assets/showcase-water.svg", api.createPresetState("water-ocean"));
+writeSvg("assets/showcase-aurora.svg", api.createPresetState("aurora-hero"));
+writeSvg("assets/showcase-html-card.svg", api.createPresetState("html-showcase"));
 
+// 3. Example Importable .studio.json Files
 fs.writeFileSync(
   path.join(rootDir, "examples/rust-electric.studio.json"),
   JSON.stringify(api.createPresetState("rust-classic"), null, 2) + "\n",
@@ -121,4 +150,4 @@ fs.writeFileSync(
   "utf8"
 );
 
-console.log("Generated assets/hero-banner.svg and 3 example .studio.json files.");
+console.log("Generated 3 example .studio.json files.");

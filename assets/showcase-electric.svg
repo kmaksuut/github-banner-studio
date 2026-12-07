@@ -1,0 +1,127 @@
+<svg width="850" height="196" viewBox="0 0 850 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+<clipPath id="bs-card-clip">
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" />
+</clipPath>
+<clipPath id="bs-content-clip">
+  <path d="M 49.2,32 L 456.4,32 L 463.4,39 L 545.4,39 L 552.4,32 L 812,32 L 818,38 L 818,146.8 L 800.8,164 L 393.6,164 L 386.6,157 L 304.6,157 L 297.6,164 L 38,164 L 32,158 L 32,49.2 Z" />
+</clipPath>
+    <linearGradient id="bs-card-bg" x1="85.4%" y1="14.6%" x2="14.6%" y2="85.4%">
+  <stop offset="0%" stop-color="#070b10" />
+  <stop offset="100%" stop-color="#0d171a" />
+</linearGradient>
+    <radialGradient id="bs-ambient" cx="50%" cy="50%" r="60%">
+  <stop offset="0%" stop-color="#CCFF00" stop-opacity="0.16" />
+  <stop offset="65%" stop-color="#00F0FF" stop-opacity="0.05" />
+  <stop offset="100%" stop-color="#CCFF00" stop-opacity="0" />
+</radialGradient>
+    <pattern id="bs-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+  <path d="M 0 10 H 14 L 20 16 H 40 M 10 40 V 26 L 16 20" fill="none" stroke="#1a2f33" stroke-width="1" opacity="0.65" />
+  <circle cx="14" cy="10" r="1.8" fill="#1a2f33" opacity="0.65" />
+  <circle cx="16" cy="20" r="1.8" fill="#1a2f33" opacity="0.65" />
+</pattern>
+    <linearGradient id="bs-frame-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+  <stop offset="0%" stop-color="#CCFF00" />
+  <stop offset="55%" stop-color="#00F0FF" />
+  <stop offset="100%" stop-color="#FFFFFF" />
+</linearGradient>
+    <filter id="bs-fx-main" filterUnits="userSpaceOnUse" x="-180" y="-180" width="1210" height="556">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="t1" />
+  <feOffset in="t1" dx="0" dy="0" result="ot1">
+    <animate attributeName="dx" values="0; 150; 0" dur="2.02s" repeatCount="indefinite" />
+    <animate attributeName="dy" values="0; -95; 0" dur="2.28s" repeatCount="indefinite" />
+  </feOffset>
+  <feDisplacementMap in="SourceGraphic" in2="ot1" scale="16" xChannelSelector="R" yChannelSelector="B" result="bolt1" />
+  <feGaussianBlur in="bolt1" stdDeviation="5.5" result="g1" />
+  <feMerge><feMergeNode in="g1"/><feMergeNode in="bolt1"/></feMerge>
+</filter>
+<filter id="bs-fx-tesla2" filterUnits="userSpaceOnUse" x="-180" y="-180" width="1210" height="556">
+  <feTurbulence type="turbulence" baseFrequency="0.029" numOctaves="3" seed="29" result="t2" />
+  <feOffset in="t2" dx="0" dy="0" result="ot2">
+    <animate attributeName="dx" values="0; -160; 0" dur="1.62s" repeatCount="indefinite" />
+    <animate attributeName="dy" values="0; 110; 0" dur="1.94s" repeatCount="indefinite" />
+  </feOffset>
+  <feDisplacementMap in="SourceGraphic" in2="ot2" scale="22.1" xChannelSelector="G" yChannelSelector="R" result="bolt2" />
+  <feGaussianBlur in="bolt2" stdDeviation="4.1" result="g2" />
+  <feMerge><feMergeNode in="g2"/><feMergeNode in="bolt2"/></feMerge>
+</filter>
+    <filter id="bs-tg-1" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes bsSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes bsSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes bsRunner { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+  @keyframes bsRunnerRev { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1000; } }
+  @keyframes bsPulseSoft { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+  .bs-anim-pulse { animation: bsPulseSoft 2.2s ease-in-out infinite; }
+  .bs-anim-shimmer { animation: bsPulseSoft 3s ease-in-out infinite; }
+  .bs-anim-float { animation: bsFloat 3.6s ease-in-out infinite; }
+  .bs-anim-flicker { animation: bsTextFlicker 4.5s infinite; }
+  .bs-anim-blink { animation: bsBlink 1.05s steps(1, end) infinite; }
+  @keyframes bsFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+  @keyframes bsTextFlicker { 0%, 92%, 100% { opacity: 1; } 94% { opacity: 0.45; } 96% { opacity: 1; } 98% { opacity: 0.7; } }
+  @keyframes bsBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .bs-tesla-arc { stroke-dasharray: 180 820; animation: bsRunner 2.10s linear infinite; }
+      .bs-energy-runner { stroke-dasharray: 120 880; animation: bsRunner 2.52s linear infinite; }
+      .bs-spark { animation: bsSpark var(--d, 2.4s) ease-in-out infinite; }
+  @keyframes bsSpark { 0%, 70%, 100% { opacity: 0.1; } 78% { opacity: 1; } 85% { opacity: 0.3; } 90% { opacity: 0.95; } }
+
+</style>
+  </defs>
+
+  <!-- Card Background & Texture -->
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" fill="url(#bs-card-bg)" fill-opacity="1" />
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" fill="url(#bs-ambient)" />
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" fill="url(#bs-pattern)" />
+
+  <!-- Banner Layers (Safely Bounded Inside Frame) -->
+  <g clip-path="url(#bs-content-clip)">
+  <g opacity="1">
+    <g transform="translate(64, 74) scale(1.08)" color="#CCFF00" filter="url(#bs-fx-main)">
+      <path d="M22 2 L6 26 H19 L15 46 L36 19 H22 Z" fill="#ccff00" stroke="#00f0ff" stroke-width="1.4" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g opacity="1">
+    <text x="128" y="92" fill="url(#bs-frame-grad)" font-family="&#39;JetBrains Mono&#39;, monospace" font-size="29" font-weight="900" letter-spacing="2.4" text-anchor="start" filter="url(#bs-tg-1)">HIGH-VOLTAGE DEV</text>
+  </g>
+  <g opacity="1">
+    <g transform="translate(128, 114)">
+      <rect x="0" y="0" width="50" height="24" rx="6" fill="none" fill-opacity="0" stroke="#ccff00" stroke-opacity="0.85" stroke-width="1" />
+  <text x="25" y="15.8" text-anchor="middle" fill="#e6edf3" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">Rust</text>
+      <rect x="58" y="0" width="92" height="24" rx="6" fill="none" fill-opacity="0" stroke="#ccff00" stroke-opacity="0.85" stroke-width="1" />
+  <text x="104" y="15.8" text-anchor="middle" fill="#e6edf3" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">TypeScript</text>
+      <rect x="158" y="0" width="57" height="24" rx="6" fill="none" fill-opacity="0" stroke="#ccff00" stroke-opacity="0.85" stroke-width="1" />
+  <text x="186.5" y="15.8" text-anchor="middle" fill="#e6edf3" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">Tauri</text>
+      <rect x="223" y="0" width="85" height="24" rx="6" fill="none" fill-opacity="0" stroke="#ccff00" stroke-opacity="0.85" stroke-width="1" />
+  <text x="265.5" y="15.8" text-anchor="middle" fill="#e6edf3" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">AI Agents</text>
+      <rect x="316" y="0" width="99" height="24" rx="6" fill="none" fill-opacity="0" stroke="#ccff00" stroke-opacity="0.85" stroke-width="1" />
+  <text x="365.5" y="15.8" text-anchor="middle" fill="#e6edf3" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">WebAssembly</text>
+    </g>
+  </g>
+  </g>
+
+  <!-- Animated Frame -->
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" stroke="#CCFF00" stroke-opacity="0.26" stroke-width="1" fill="none" />
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" stroke="#00F0FF" stroke-width="2.04" stroke-opacity="0.88" fill="none" filter="url(#bs-fx-tesla2)" />
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" stroke="#CCFF00" stroke-width="2.4" fill="none" filter="url(#bs-fx-main)" />
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" pathLength="1000" stroke="#FFFFFF" stroke-width="1.92" stroke-linecap="round" fill="none" class="bs-tesla-arc" filter="url(#bs-fx-main)" />
+  <path d="M 51.6,26 L 456.9,26 L 463.9,33 L 545.9,33 L 552.9,26 L 818,26 L 824,32 L 824,144.4 L 798.4,170 L 393.1,170 L 386.1,163 L 304.1,163 L 297.1,170 L 32,170 L 26,164 L 26,51.6 Z" pathLength="1000" stroke="#FFFFFF" stroke-width="2.76" stroke-linecap="round" fill="none" class="bs-energy-runner" filter="url(#bs-fx-main)" />
+  <!-- Ambient Frame Particles -->
+  <g>
+    <circle cx="491.7" cy="171.1" r="1.8" fill="#FFFFFF" class="bs-spark" style="--d:1.72s;animation-delay:-0.27s" />
+    <circle cx="694.9" cy="171.1" r="2.5" fill="#00F0FF" class="bs-spark" style="--d:3.52s;animation-delay:-2.24s" />
+    <circle cx="23.4" cy="135.3" r="1.2" fill="#CCFF00" class="bs-spark" style="--d:2.62s;animation-delay:-0.87s" />
+    <circle cx="29.2" cy="114.0" r="2.7" fill="#FFFFFF" class="bs-spark" style="--d:3.56s;animation-delay:-0.07s" />
+    <circle cx="627.3" cy="175.7" r="1.4" fill="#CCFF00" class="bs-spark" style="--d:3.33s;animation-delay:-2.72s" />
+    <circle cx="821.4" cy="163.9" r="2.9" fill="#00F0FF" class="bs-spark" style="--d:1.75s;animation-delay:-2.06s" />
+    <circle cx="818.9" cy="118.4" r="2.9" fill="#FFFFFF" class="bs-spark" style="--d:2.52s;animation-delay:-0.57s" />
+    <circle cx="625.3" cy="169.7" r="1.7" fill="#00F0FF" class="bs-spark" style="--d:1.97s;animation-delay:-2.37s" />
+    <circle cx="633.6" cy="20.5" r="1.1" fill="#CCFF00" class="bs-spark" style="--d:1.49s;animation-delay:-0.15s" />
+    <circle cx="21.1" cy="38.6" r="1.3" fill="#FFFFFF" class="bs-spark" style="--d:2.74s;animation-delay:-0.48s" />
+    <circle cx="31.0" cy="93.0" r="2.2" fill="#CCFF00" class="bs-spark" style="--d:3.07s;animation-delay:-0.65s" />
+    <circle cx="689.0" cy="28.2" r="1.7" fill="#00F0FF" class="bs-spark" style="--d:1.99s;animation-delay:-2.26s" />
+    <circle cx="301.8" cy="24.1" r="2.9" fill="#FFFFFF" class="bs-spark" style="--d:3.76s;animation-delay:-2.77s" />
+    <circle cx="28.9" cy="105.8" r="2.9" fill="#00F0FF" class="bs-spark" style="--d:3.22s;animation-delay:-0.20s" />
+    <circle cx="702.9" cy="172.5" r="1.2" fill="#CCFF00" class="bs-spark" style="--d:1.89s;animation-delay:-1.26s" />
+    <circle cx="371.4" cy="21.9" r="1.4" fill="#FFFFFF" class="bs-spark" style="--d:3.18s;animation-delay:-2.93s" />
+  </g>
+</svg>

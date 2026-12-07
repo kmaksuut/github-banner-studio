@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero-banner.svg" width="100%" alt="GitHub Banner Studio — Animated Pure-SVG Banner" />
+  <img src="./assets/hero-banner.svg" width="100%" alt="GitHub Banner Studio — Live Animated Pure-SVG Banner" />
 </p>
 
 <p align="center">
@@ -19,20 +19,35 @@
 
 A **zero-dependency, responsive visual studio** for building animated, **100% pure-SVG** GitHub profile banners — with **13 Electric, Fire, Water, Frost, Aurora & Sci-Fi frame engines**, drag-and-drop modular layers, embedded **Custom HTML + CSS (`<foreignObject>`)**, **Custom SVG** layers, a real-time **Anti-Overlap Guard**, and **Raw SVG Live Edit Mode**.
 
-Every exported banner runs purely on SVG filters, SMIL `<animate>`, and inline CSS `@keyframes` — **zero `<script>`**, so animations work smoothly directly inside GitHub `README.md` `<img>` tags.
+Every banner below is a **live, real-time animated `.svg` generated directly by GitHub Banner Studio** — zero JavaScript, zero GIF bloat, crisp at every resolution, and animating natively right inside this GitHub `README.md`.
 
 ---
 
-## Preview
+## Live Animated Showcase
 
-### 1. Elemental Animated Frame Studio (13 Pure-SVG Engines & 7 Shapes)
+### 🔥 Inferno Flame Forge — Seamless Rising Flames & Embers
 <p align="center">
-  <img src="./assets/studio-frames-preview.png" width="100%" alt="GitHub Banner Studio — Inferno Fire Frame and 13 Frame Models" />
+  <img src="./assets/showcase-fire.svg" width="100%" alt="Inferno Flame Forge — Live Animated Fire SVG Banner" />
 </p>
 
-### 2. Free-Form Layers & Custom HTML/CSS (`<foreignObject>`) Editor
+### ⚡ Tesla Dual-Arc Overdrive — High-Voltage Dual-Strand Lightning
 <p align="center">
-  <img src="./assets/studio-html-layers.png" width="100%" alt="GitHub Banner Studio — Custom HTML and CSS Glass Card inside Cyber Neon Frame" />
+  <img src="./assets/showcase-electric.svg" width="100%" alt="Tesla Dual-Arc Overdrive — Live Animated Electric SVG Banner" />
+</p>
+
+### 🌊 Abyssal Liquid Water — Caustic Waves & Floating Bubbles
+<p align="center">
+  <img src="./assets/showcase-water.svg" width="100%" alt="Abyssal Liquid Water — Live Animated Ocean SVG Banner" />
+</p>
+
+### 🌌 Aurora Borealis Hero — Color-Cycling Northern Lights & Starfield
+<p align="center">
+  <img src="./assets/showcase-aurora.svg" width="100%" alt="Aurora Borealis Hero — Live Animated Aurora SVG Banner" />
+</p>
+
+### 🌐 Custom HTML + CSS (`<foreignObject>`) — Flexbox Glass Card inside Cyber Neon
+<p align="center">
+  <img src="./assets/showcase-html-card.svg" width="100%" alt="Custom HTML and CSS Glass Card inside Cyber Neon Frame" />
 </p>
 
 ---
@@ -85,7 +100,7 @@ Open `http://127.0.0.1:4179/github-banner-studio.html`.
 ### Option 3 — Use Exported Banner in Your GitHub Profile
 1. Click **Download SVG** (e.g. `github-banner.svg`).
 2. Upload the file to your GitHub profile repository (`<username>/<username>`).
-3. Copy the snippet from the **GitHub README & Embed** tab into your `README.md`:
+3. Paste into your `README.md`:
 
 ```html
 <p align="center">
@@ -118,12 +133,12 @@ github-banner-studio/
 ├── schemas/
 │   └── project.schema.json        # Formal JSON Schema for .studio.json files
 ├── examples/                      # Importable .studio.json example projects
-├── assets/                        # Dogfooded hero SVG & studio screenshots
+├── assets/                        # Live animated pure-SVG hero & showcase banners
 ├── scripts/
 │   ├── build.mjs                  # Zero-dep compiler: src/* -> github-banner-studio.html
 │   ├── verify.mjs                 # Automated build-sync, DOM ID, syntax & SVG XML validator
 │   ├── dev.mjs                    # Local dev server with file watcher
-│   └── gen-examples.mjs           # Regenerates assets/hero-banner.svg & examples/
+│   └── gen-examples.mjs           # Regenerates assets/*.svg & examples/*.studio.json
 └── src/
     ├── styles/studio.css          # Theme tokens, 3-area desktop grid, sticky mobile layout
     ├── markup/body.html           # Semantic HTML workspace shell

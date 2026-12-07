@@ -173,7 +173,18 @@ for (const shape of api.FRAME_SHAPES) {
 }
 pass(`All ${api.FRAME_SHAPES.length} frame shapes generated valid SVG.`);
 
-// 5. Pure English UI check (zero Turkish letters in src/ and built HTML)
+// 5. Validate all committed SVG assets under assets/
+const assetsDir = path.join(rootDir, "assets");
+if (fs.existsSync(assetsDir)) {
+  const svgAssets = fs.readdirSync(assetsDir).filter((f) => f.endsWith(".svg")).sort();
+  for (const file of svgAssets) {
+    const content = fs.readFileSync(path.join(assetsDir, file), "utf8").trim();
+    validateSvgString(`Asset[${file}]`, content);
+  }
+  pass(`All ${svgAssets.length} SVG assets in assets/ passed XML & security checks.`);
+}
+
+// 6. Pure English UI check (zero Turkish letters in src/ and built HTML)
 const turkishRe = /[çğıöşüÇĞİÖŞÜ]/;
 if (turkishRe.test(expectedHtml)) {
   fail("Non-English Turkish characters detected in github-banner-studio.html.");
